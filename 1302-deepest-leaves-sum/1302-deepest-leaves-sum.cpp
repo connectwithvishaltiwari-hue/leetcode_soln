@@ -18,19 +18,18 @@ public:
         while(!q.empty()){
             vector<int> res;
             int s = q.size();
+            int sum = 0;
             for(int i = 0; i < s; i++){
                 TreeNode* temp = q.front();
                 q.pop();
-                res.push_back(temp->val);
+                sum+=temp->val;
                 if(temp->left != nullptr){
                     q.push(temp->left);
                 }if(temp->right != nullptr){
                     q.push(temp->right);
                 }
-            }int sum = 0;
-            for(int i = 0; i < res.size(); i++){
-                sum+=res[i];
-            }md = sum;
+            }
+            md = sum;
         }return md;
     }
 };
