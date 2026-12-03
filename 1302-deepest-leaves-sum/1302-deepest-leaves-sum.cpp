@@ -14,7 +14,7 @@ public:
     int deepestLeavesSum(TreeNode* root) {
         queue<TreeNode*> q;
         q.push(root);
-        vector<int> fns;
+        int md = 0;
         while(!q.empty()){
             vector<int> res;
             int s = q.size();
@@ -30,7 +30,7 @@ public:
             }int sum = 0;
             for(int i = 0; i < res.size(); i++){
                 sum+=res[i];
-            }fns.push_back(sum);
-        }return fns[fns.size() - 1];
+            }md = sum;
+        }return md;
     }
 };
